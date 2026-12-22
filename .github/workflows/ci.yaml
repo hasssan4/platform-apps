@@ -18,7 +18,7 @@ jobs:
           docker run --rm -v "$PWD:/src" ghcr.io/yannh/kubeconform:latest \
             -strict -summary -ignore-missing-schemas /src/apps
       - name: Trivy config scan (manifests)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: config
           scan-ref: apps
@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trivy image scan (Kafka)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: image
           image-ref: apache/kafka:4.0.0
