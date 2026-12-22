@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Kubernetes YAML
+        run: |
+          docker run --rm -v "$PWD:/src" ghcr.io/yannh/kubeconform:latest \
+            -strict -summary -ignore-missing-schemas /src/apps
+      - name: Trivy config scan (manifests)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: apps
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+
+  image-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trivy image scan (Kafka)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: image
+          image-ref: apache/kafka:4.0.0
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'

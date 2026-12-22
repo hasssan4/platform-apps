@@ -1,0 +1,9 @@
+# Never commit secrets or cluster credentials
+secrets.yaml
+talosconfig
+kubeconfig
+*.kubeconfig
+vault-init*
+*.pem
+*.key
+.env
