@@ -75,6 +75,7 @@ spec:
               value: "0"
           securityContext:
             allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
           readinessProbe:
@@ -85,6 +86,15 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/lib/kafka/data
+            - name: tmp
+              mountPath: /tmp
+            - name: kafka-config
+              mountPath: /opt/kafka/config
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: kafka-config
+          emptyDir: {}             
   volumeClaimTemplates:
     - metadata:
         name: data
