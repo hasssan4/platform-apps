@@ -1,0 +1,5 @@
+# Bundled in apache/kafka:4.4.0; fix needs a newer Kafka release.
+# Review by 2027-03-31 or when the next Kafka release ships.
+CVE-2026-106451 exp:2027-03-31
+CVE-2026-108106 exp:2027-03-31
+CVE-2026-93451 exp:2027-03-31
